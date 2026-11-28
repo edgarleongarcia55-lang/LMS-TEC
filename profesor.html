@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LMS Tec · Panel del Profesor</title>
+<link rel="stylesheet" href="css/estilos.css">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0F2F57">
+</head>
+<body data-default-view="inicio">
+<div class="app wide">
+  <header class="topbar">
+    <button class="icon-btn burger" aria-label="Menú"><i data-i="menu"></i></button>
+    <span class="brand"><i data-i="cap"></i> LMS <b>Tec</b></span>
+    <span class="topbar-title" id="topTitle">Panel del Profesor</span>
+    <div class="topbar-right">
+      <button class="icon-btn" aria-label="Notificaciones"><i data-i="bell"></i></button>
+      <div class="user-chip"><span class="avatar"><i data-i="user"></i></span><span id="userName">Profesor</span><button class="icon-btn" data-logout title="Cerrar sesión"><i data-i="chev"></i></button></div>
+    </div>
+  </header>
+
+  <nav class="sidebar light">
+    <a href="#" data-view="inicio"><i data-i="home"></i> Inicio</a>
+    <a href="#" data-view="cursos"><i data-i="book"></i> Mis Cursos</a>
+    <a href="#" data-view="estudiantes"><i data-i="user"></i> Estudiantes</a>
+    <a href="#" data-view="ejercicios"><i data-i="list"></i> Ejercicios</a>
+    <a href="#" data-view="registrar"><i data-i="code"></i> Registrar ejercicio</a>
+    <a href="#" data-view="calificaciones"><i data-i="chart"></i> Calificaciones</a>
+    <a href="#" data-view="config"><i data-i="gear"></i> Configuración</a>
+    <a href="#" data-view="ayuda"><i data-i="help"></i> Ayuda</a>
+  </nav>
+  <div class="overlay"></div>
+
+  <main class="main">
+
+    <!-- INICIO -->
+    <section class="view" id="v-inicio" data-title="Panel del Profesor">
+      <h1 class="page-title">Bienvenido, <span id="welcome">profesor</span></h1>
+      <p class="page-sub">Resumen de tu actividad en LMS Tec.</p>
+      <div class="kpis" id="kpis"></div>
+      <div class="actions">
+        <button class="btn btn-primary" data-view="crear"><i data-i="plus"></i> Crear nuevo ejercicio</button>
+        <button class="btn btn-navy" data-view="registrar"><i data-i="code"></i> Registrar ejercicio</button>
+      </div>
+    </section>
+
+    <!-- MIS CURSOS -->
+    <section class="view" id="v-cursos" data-title="Mis Cursos">
+      <h1 class="page-title">Mis cursos</h1>
+      <p class="page-sub">Selecciona un curso para ver o registrar sus ejercicios.</p>
+      <div class="course-grid" id="courseGrid"></div>
+    </section>
+
+    <!-- LISTA DE EJERCICIOS -->
+    <section class="view" id="v-ejercicios" data-title="Ejercicios">
+      <h1 class="page-title">Ejercicios</h1>
+      <div class="toolbar">
+        <select id="fCurso" aria-label="Filtrar por curso"></select>
+        <input type="text" id="qEj" placeholder="Buscar por título, ID o lenguaje…" aria-label="Buscar ejercicios" autocomplete="off">
+        <span class="push"></span>
+        <button class="btn btn-primary btn-sm" data-view="crear"><i data-i="plus"></i> Crear nuevo</button>
+        <button class="btn btn-navy btn-sm" data-view="registrar"><i data-i="code"></i> Registrar</button>
+      </div>
+      <div id="exList"></div>
+    </section>
+
+    <!-- CREAR EJERCICIO (captura 1) -->
+    <section class="view" id="v-crear" data-title="Panel del Profesor">
+      <div class="crumbs"><a href="#" data-view="inicio">Inicio</a> › <a href="#" data-view="ejercicios">Ejercicios</a> › <span class="cur">Crear nuevo ejercicio</span></div>
+      <div class="banner">Crear nuevo ejercicio</div>
+      <form id="formCrear" novalidate>
+        <div class="card"><div class="card-body">
+          <div class="row">
+            <div class="field">
+              <label for="c-titulo">Título del ejercicio <span class="req">*</span></label>
+              <input type="text" id="c-titulo" placeholder="Ej: Suma de dos números">
+              <div class="err">Escribe un título.</div>
+            </div>
+            <div class="field"><label for="c-curso">Curso <span class="req">*</span></label><select id="c-curso"></select></div>
+          </div>
+          <div class="field">
+            <label>Enunciado o descripción del reto <span class="req">*</span></label>
+            <div class="rte-wrap">
+              <div class="rte-bar" role="toolbar" aria-label="Formato del enunciado">
+                <button type="button" data-cmd="bold" aria-label="Negrita"><b>B</b></button>
+                <button type="button" data-cmd="italic" aria-label="Cursiva"><i style="font-style:italic">I</i></button>
+                <button type="button" data-cmd="underline" aria-label="Subrayado"><u>U</u></button>
+                <button type="button" data-cmd="insertUnorderedList" aria-label="Lista"><i data-i="ul"></i></button>
+                <button type="button" data-cmd="insertOrderedList" aria-label="Lista numerada"><i data-i="ol"></i></button>
+                <button type="button" data-cmd="createLink" aria-label="Enlace"><i data-i="link"></i></button>
+                <button type="button" data-cmd="insertHTML" aria-label="Tabla"><i data-i="table"></i></button>
+              </div>
+              <div class="rte" id="c-enunciado" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Enunciado del ejercicio" data-ph="Describe aquí el enunciado del ejercicio…"></div>
+            </div>
+            <div class="err">Describe el enunciado.</div>
+          </div>
+          <div class="row">
+            <div class="field"><label for="c-lang">Lenguaje de programación permitido <span class="req">*</span></label>
+              <select id="c-lang"><option>Python</option><option>JavaScript</option><option>Java</option><option>C++</option></select></div>
+            <div class="field"><label for="c-time">Tiempo máximo de ejecución (segundos) <span class="req">*</span></label>
+              <input type="number" id="c-time" value="5" min="1" max="60"></div>
+          </div>
+          <div class="row">
+            <div class="field"><label for="c-fecha">Fecha límite (opcional)</label><input type="date" id="c-fecha"></div>
+            <div class="field"><label for="c-int">Intentos máximos (opcional)</label><input type="number" id="c-int" min="1" max="50" placeholder="Sin límite"></div>
+          </div>
+          <div class="card" style="margin:0">
+            <div class="card-head teal"><i data-i="flask"></i> Configuración de pruebas unitarias</div>
+            <div class="card-body">
+              <div class="row">
+                <div class="field"><label for="c-in">Entrada de prueba <span class="req">*</span></label><textarea id="c-in" rows="3" placeholder="Ej: 5"></textarea></div>
+                <div class="field"><label for="c-out">Resultado esperado <span class="req">*</span></label><textarea id="c-out" rows="3" placeholder="Ej: 10"></textarea></div>
+              </div>
+              <div class="radios"><span>Visibilidad de la prueba:</span>
+                <label><input type="radio" name="vis" value="Pública" checked> Pública</label>
+                <label><input type="radio" name="vis" value="Oculta"> Oculta</label></div>
+            </div>
+          </div>
+        </div></div>
+        <button class="btn btn-primary btn-lg" type="submit"><i data-i="save"></i> Guardar ejercicio</button>
+      </form>
+    </section>
+
+    <!-- REGISTRAR EJERCICIO (captura 4) -->
+    <section class="view" id="v-registrar" data-title="Panel del Profesor">
+      <div class="crumbs"><a href="#" data-view="inicio"><i data-i="home"></i></a> / <span id="crumbCurso">Cursos</span> / <span class="cur" style="color:var(--text)">Registrar Ejercicio</span></div>
+      <h1 class="page-title" style="font-weight:500;display:flex;gap:10px;align-items:center;font-size:1.45rem"><i data-i="code" style="color:var(--teal)"></i> Registrar Ejercicio de Programación</h1>
+      <br>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-head" style="font-size:1.05rem"><i data-i="list"></i> ENTRADAS</div>
+          <form class="card-body" id="formReg" novalidate>
+            <div class="field"><label for="r-curso">ID del curso</label><select id="r-curso"></select></div>
+            <div class="field"><label for="r-titulo">Título del ejercicio</label><input type="text" id="r-titulo" placeholder="Ej: Suma de dos números"><div class="err">Escribe un título.</div></div>
+            <div class="field"><label for="r-enun">Enunciado</label><textarea id="r-enun" rows="4" placeholder="Describe el reto…"></textarea><div class="err">Escribe el enunciado.</div></div>
+            <div class="field"><label for="r-lang">Lenguaje permitido</label><select id="r-lang"><option>Python</option><option>JavaScript</option><option>Java</option><option>C++</option></select></div>
+            <div class="field"><label for="r-time">Tiempo máximo de ejecución (Timeout)</label>
+              <div style="display:flex;align-items:center;gap:8px"><input type="number" id="r-time" value="2" min="1"><span>segundos</span></div></div>
+            <div class="field"><label for="r-fecha">Fecha límite (opcional)</label><input type="date" id="r-fecha"></div>
+            <div class="field"><label for="r-int">Intentos máximos (opcional)</label><input type="number" id="r-int" min="1" max="50" placeholder="Sin límite"></div>
+            <div class="label"><i data-i="flask"></i> Pruebas unitarias</div>
+            <div class="table-wrap"><table>
+              <thead><tr><th>#</th><th>Entrada</th><th>Salida esperada</th><th>Visibilidad</th><th></th></tr></thead>
+              <tbody id="testRows"></tbody>
+            </table></div>
+            <div class="err" id="testErr">Agrega al menos una prueba con entrada y salida.</div>
+            <button type="button" class="btn btn-dashed" id="addTest" style="margin:12px 0 18px"><i data-i="plus"></i> Agregar prueba</button>
+            <div class="actions">
+              <button type="submit" class="btn btn-primary"><i data-i="check"></i> Registrar Ejercicio</button>
+              <button type="button" class="btn btn-ghost" id="cancelReg">Cancelar</button>
+            </div>
+          </form>
+        </div>
+        <div class="card">
+          <div class="card-head" style="font-size:1.05rem"><i data-i="check"></i> SALIDAS</div>
+          <div class="card-body">
+            <div class="empty" id="salidasEmpty"><i data-i="file"></i>Aquí verás el resultado del registro.</div>
+            <div id="salidasOk" class="hidden">
+              <div class="alert ok"><i data-i="check"></i> Registro exitoso</div>
+              <p class="label" style="margin:16px 0 8px"><i data-i="db"></i> ID del ejercicio generado</p>
+              <div class="id-box" id="genId"></div>
+              <p class="label" style="margin:16px 0 8px"><i data-i="gear"></i> Catálogo del curso actualizado</p>
+              <div style="text-align:center;color:var(--navy);font-weight:600"><i data-i="book" style="font-size:3.2rem;color:var(--teal)"></i><br><span id="cursoTxt"></span><br><small style="color:var(--muted);font-weight:400" id="cursoCnt"></small></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ESTUDIANTES -->
+    <section class="view" id="v-estudiantes" data-title="Estudiantes">
+      <h1 class="page-title">Estudiantes</h1><p class="page-sub">Matrícula por curso y avance de cada estudiante.</p>
+      <div class="toolbar">
+        <input type="text" id="qEs" placeholder="Buscar por usuario o nombre…" aria-label="Buscar estudiantes" autocomplete="off">
+        <select id="fCursoEs" aria-label="Filtrar por curso"></select>
+      </div>
+      <div id="esList"></div>
+    </section>
+
+    <!-- EDITAR EJERCICIO -->
+    <section class="view" id="v-editar" data-title="Editar ejercicio">
+      <div class="crumbs"><a href="#" data-view="inicio">Inicio</a> › <a href="#" data-view="ejercicios">Ejercicios</a> › <span class="cur">Editar ejercicio</span></div>
+      <div class="banner">Editar ejercicio <small id="eId" style="margin-left:auto;font-weight:500;opacity:.85"></small></div>
+      <form id="formEditar" novalidate>
+        <div class="card"><div class="card-body">
+          <div class="row">
+            <div class="field"><label for="e-titulo">Título del ejercicio <span class="req">*</span></label><input type="text" id="e-titulo" maxlength="100"><div class="err">Escribe un título.</div></div>
+            <div class="field"><label for="e-curso">Curso</label><select id="e-curso"></select></div>
+          </div>
+          <div class="field">
+            <label>Enunciado o descripción del reto <span class="req">*</span></label>
+            <div class="rte-wrap">
+              <div class="rte-bar" role="toolbar" aria-label="Formato del enunciado">
+                <button type="button" data-cmd="bold" aria-label="Negrita"><b>B</b></button>
+                <button type="button" data-cmd="italic" aria-label="Cursiva"><i style="font-style:italic">I</i></button>
+                <button type="button" data-cmd="underline" aria-label="Subrayado"><u>U</u></button>
+                <button type="button" data-cmd="insertUnorderedList" aria-label="Lista"><i data-i="ul"></i></button>
+                <button type="button" data-cmd="insertOrderedList" aria-label="Lista numerada"><i data-i="ol"></i></button>
+                <button type="button" data-cmd="createLink" aria-label="Enlace"><i data-i="link"></i></button>
+                <button type="button" data-cmd="insertHTML" aria-label="Tabla"><i data-i="table"></i></button>
+              </div>
+              <div class="rte" id="e-enunciado" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Enunciado del ejercicio"></div>
+            </div>
+            <div class="err">Describe el enunciado.</div>
+          </div>
+          <div class="row">
+            <div class="field"><label for="e-lang">Lenguaje permitido</label>
+              <select id="e-lang"><option>Python</option><option>JavaScript</option><option>Java</option><option>C++</option></select></div>
+            <div class="field"><label for="e-time">Tiempo máximo de ejecución (segundos)</label>
+              <input type="number" id="e-time" value="5" min="1" max="60"></div>
+          </div>
+          <div class="row">
+            <div class="field"><label for="e-fecha">Fecha límite (opcional)</label><input type="date" id="e-fecha"></div>
+            <div class="field"><label for="e-int">Intentos máximos (opcional)</label><input type="number" id="e-int" min="1" max="50" placeholder="Sin límite"></div>
+          </div>
+          <div class="label"><i data-i="flask"></i> Pruebas unitarias</div>
+          <div class="table-wrap"><table>
+            <thead><tr><th>#</th><th>Entrada</th><th>Salida esperada</th><th>Visibilidad</th><th></th></tr></thead>
+            <tbody id="eTestRows"></tbody>
+          </table></div>
+          <div class="err" id="eTestErr">Agrega al menos una prueba con entrada y salida.</div>
+          <button type="button" class="btn btn-dashed" id="addTestE" style="margin-top:12px"><i data-i="plus"></i> Agregar prueba</button>
+        </div></div>
+        <div class="actions">
+          <button type="submit" class="btn btn-primary btn-lg"><i data-i="save"></i> Guardar cambios</button>
+          <button type="button" class="btn btn-ghost btn-lg" id="cancelEdit">Cancelar</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- CALIFICACIONES -->
+    <section class="view" id="v-calificaciones" data-title="Calificaciones">
+      <h1 class="page-title">Calificaciones</h1><p class="page-sub">Entregas evaluadas de tus estudiantes.</p>
+      <div class="toolbar"><input type="text" id="qGr" placeholder="Buscar por estudiante, ejercicio o estado…" aria-label="Buscar entregas" autocomplete="off"></div>
+      <div id="gradesBox"></div>
+    </section>
+
+    <!-- AYUDA -->
+    <section class="view help" id="v-ayuda" data-title="Ayuda">
+      <h1 class="page-title">Ayuda</h1><p class="page-sub">Respuestas rápidas para usar el panel del profesor.</p>
+      <details open><summary>¿Cómo publico un ejercicio?</summary><div>
+        <ul><li><b>Crear nuevo</b>: formulario rápido con enunciado enriquecido y una prueba.</li><li><b>Registrar ejercicio</b>: formulario con varias pruebas unitarias y el ID generado al terminar.</li></ul></div></details>
+      <details><summary>¿Qué es una prueba pública y una oculta?</summary><div>Las públicas se muestran al estudiante como ejemplo. Las ocultas no se le muestran y solo se usan al evaluar su entrega.</div></details>
+      <details><summary>¿Cómo edito un ejercicio?</summary><div>En <b>Ejercicios</b>, pulsa <b>Editar</b> en la fila del ejercicio. Puedes cambiar enunciado, lenguaje, tiempo, pruebas, fecha límite e intentos máximos.</div></details>
+      <details><summary>¿Cómo matriculo estudiantes?</summary><div>En <b>Estudiantes</b>, pulsa <b>Matrícula</b> junto al estudiante y marca los cursos en los que participa. Cada estudiante solo ve los ejercicios de sus cursos.</div></details>
+      <details><summary>¿Dónde veo las entregas?</summary><div>En <b>Calificaciones</b> aparecen las entregas evaluadas, con puntaje, pruebas aprobadas y estado. Pulsa <b>Ver</b> para leer el código que envió el estudiante.</div></details>
+      <details><summary>¿Qué pasa si elimino un ejercicio?</summary><div>Se eliminan también las entregas asociadas. Antes de borrar se pide confirmación.</div></details>
+      <details><summary>¿Cómo cierro sesión?</summary><div>Abre el menú junto a tu nombre (la flecha, arriba a la derecha) y elige <b>Cerrar sesión</b>. Te pediremos confirmación.</div></details>
+      <details><summary>Algo no funciona</summary><div>Si ves un mensaje de conexión, revisa tu red y usa el botón <b>Reintentar</b>. Si el problema continúa, avisa al administrador.</div></details>
+    </section>
+
+    <!-- CONFIGURACIÓN -->
+    <section class="view" id="v-config" data-title="Configuración">
+      <h1 class="page-title">Configuración</h1><p class="page-sub">Opciones del entorno de demostración.</p>
+      <div class="card"><div class="card-body">
+        <p class="label">Datos de demostración</p>
+        <p style="color:var(--muted);margin-bottom:12px">Los ejercicios y entregas se guardan en este navegador. Puedes restablecerlos al estado inicial.</p>
+        <button class="btn btn-danger" id="resetDb"><i data-i="x"></i> Restablecer datos</button>
+      </div></div>
+    </section>
+  </main>
+</div>
+
+<div class="modal" id="subModal">
+  <div class="modal-box wide" role="dialog" aria-modal="true" aria-labelledby="subTitle">
+    <h3 id="subTitle">Detalle de la entrega</h3>
+    <dl class="err-grid" id="subMeta"></dl>
+    <div id="subErr"></div>
+    <div class="code-box"><div id="subCode" data-readonly data-label="Código enviado por el estudiante"></div></div>
+    <div class="actions"><button type="button" class="btn btn-primary" id="subClose">Cerrar</button></div>
+  </div>
+</div>
+
+<div class="modal" id="matModal">
+  <div class="modal-box wide" role="dialog" aria-modal="true" aria-labelledby="matTitle" aria-describedby="matSub" style="max-width:460px">
+    <h3 id="matTitle" style="text-align:left">Matrícula por curso</h3>
+    <p id="matSub" style="margin-bottom:0"></p>
+    <div class="checks" id="matChecks"></div>
+    <div class="actions"><button type="button" class="btn btn-ghost" id="matCancel">Cancelar</button><button type="button" class="btn btn-primary" id="matSave">Guardar</button></div>
+  </div>
+</div>
+
+<div class="modal" id="okModal">
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="okTitle" aria-describedby="okMsg">
+    <span class="circle green" style="width:54px;height:54px;margin:auto;font-size:1.6rem"><i data-i="check"></i></span>
+    <h3 id="okTitle">¡Ejercicio guardado!</h3>
+    <p id="okMsg"></p>
+    <button class="btn btn-primary" id="okClose">Aceptar</button>
+  </div>
+</div>
+
+<script src="js/app.js"></script>
+<script src="js/datos.js"></script>
+<script src="js/datos-extra.js"></script>
+<script src="js/red.js"></script>
+<script src="js/profesor.js"></script>
+</body>
+</html>
