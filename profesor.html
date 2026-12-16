@@ -3,16 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>LMS Tec · Panel del Profesor</title>
+<title>????? · Panel del Profesor</title>
 <link rel="stylesheet" href="css/estilos.css">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#0F2F57">
+<meta name="theme-color" content="#1B1550">
 </head>
 <body data-default-view="inicio">
 <div class="app wide">
   <header class="topbar">
     <button class="icon-btn burger" aria-label="Menú"><i data-i="menu"></i></button>
-    <span class="brand"><i data-i="cap"></i> LMS <b>Tec</b></span>
+    <span class="brand"><i data-i="cap"></i> <span class="marca" data-marca>?????</span></span>
     <span class="topbar-title" id="topTitle">Panel del Profesor</span>
     <div class="topbar-right">
       <button class="icon-btn" aria-label="Notificaciones"><i data-i="bell"></i></button>
@@ -37,7 +37,7 @@
     <!-- INICIO -->
     <section class="view" id="v-inicio" data-title="Panel del Profesor">
       <h1 class="page-title">Bienvenido, <span id="welcome">profesor</span></h1>
-      <p class="page-sub">Resumen de tu actividad en LMS Tec.</p>
+      <p class="page-sub">Resumen de tu actividad en <span data-marca>?????</span>.</p>
       <div class="kpis" id="kpis"></div>
       <div class="actions">
         <button class="btn btn-primary" data-view="crear"><i data-i="plus"></i> Crear nuevo ejercicio</button>
@@ -290,6 +290,7 @@
   </div>
 </div>
 
+<script src="js/marca.js"></script>
 <script src="js/app.js"></script>
 <script src="js/datos.js"></script>
 <script src="js/datos-extra.js"></script>

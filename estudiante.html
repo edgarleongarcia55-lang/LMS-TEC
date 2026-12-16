@@ -3,16 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>LMS Tec · Panel del Estudiante</title>
+<title>????? · Panel del Estudiante</title>
 <link rel="stylesheet" href="css/estilos.css">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#0F2F57">
+<meta name="theme-color" content="#1B1550">
 </head>
 <body data-default-view="actividad">
 <div class="app">
   <header class="topbar">
     <button class="icon-btn burger" aria-label="Menú"><i data-i="menu"></i></button>
-    <span class="brand"><i data-i="cap"></i> LMS <b>Tec</b></span>
+    <span class="brand"><i data-i="cap"></i> <span class="marca" data-marca>?????</span></span>
     <span class="topbar-title" id="topTitle">Panel del Estudiante</span>
     <div class="topbar-right">
       <button class="icon-btn" aria-label="Notificaciones"><i data-i="bell"></i></button>
@@ -62,7 +62,7 @@
 
     <!-- AYUDA -->
     <section class="view help" id="v-ayuda" data-title="Ayuda">
-      <h1 class="page-title">Ayuda</h1><p class="page-sub">Respuestas rápidas para usar LMS Tec.</p>
+      <h1 class="page-title">Ayuda</h1><p class="page-sub">Respuestas rápidas para usar <span data-marca>?????</span>.</p>
       <details open><summary>¿Cómo resuelvo un ejercicio?</summary><div>
         <ol><li>En <b>Inicio</b>, elige el ejercicio en el selector.</li><li>Lee el enunciado y los casos de prueba públicos.</li><li>Escribe tu código en el editor o carga un archivo.</li><li>Pulsa <b>Enviar solución</b> y revisa tu resultado en <b>Progreso</b>.</li></ol></div></details>
       <details><summary>¿Qué archivos puedo cargar?</summary><div>Se aceptan <b>.py, .js, .java, .cpp y .txt</b> de hasta 200 KB. El lenguaje del archivo debe coincidir con el que pide el ejercicio; si no coincide, te avisamos al cargarlo.</div></details>
@@ -113,7 +113,7 @@
     <!-- EJECUCIÓN DE PROGRAMA / ERRORES (captura 6) -->
     <section class="view" id="v-ejecucion" data-title="Evaluaciones">
       <h1 class="page-title">Ejecución de Programa</h1>
-      <p class="page-sub">Manejo de errores y excepciones en el entorno LMS Tec</p>
+      <p class="page-sub">Manejo de errores y excepciones en el entorno <span data-marca>?????</span></p>
       <div class="toolbar"><label for="selEjC" style="margin:0">Ejercicio:</label><select id="selEjC"></select><span style="color:var(--muted);font-size:.85rem">La ejecución se asocia a este ejercicio y usa su lenguaje.</span></div>
       <div class="card">
         <div class="card-head">Código Fuente
@@ -136,6 +136,7 @@
     </section>
   </main>
 </div>
+<script src="js/marca.js"></script>
 <script src="js/app.js"></script>
 <script src="js/datos.js"></script>
 <script src="js/datos-extra.js"></script>

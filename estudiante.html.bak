@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LMS Tec · Panel del Estudiante</title>
+<link rel="stylesheet" href="css/estilos.css">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0F2F57">
+</head>
+<body data-default-view="actividad">
+<div class="app">
+  <header class="topbar">
+    <button class="icon-btn burger" aria-label="Menú"><i data-i="menu"></i></button>
+    <span class="brand"><i data-i="cap"></i> LMS <b>Tec</b></span>
+    <span class="topbar-title" id="topTitle">Panel del Estudiante</span>
+    <div class="topbar-right">
+      <button class="icon-btn" aria-label="Notificaciones"><i data-i="bell"></i></button>
+      <div class="user-chip"><span class="avatar"><i data-i="user"></i></span><span id="userName">Estudiante</span><button class="icon-btn" data-logout title="Cerrar sesión"><i data-i="chev"></i></button></div>
+    </div>
+  </header>
+
+  <nav class="sidebar">
+    <a href="#" data-view="actividad"><i data-i="home"></i> Inicio</a>
+    <a href="#" data-view="cursos"><i data-i="book"></i> Mis Cursos</a>
+    <a href="#" data-view="enviar"><i data-i="task"></i> Actividades</a>
+    <a href="#" data-view="ejecucion"><i data-i="code"></i> Evaluaciones</a>
+    <a href="#" data-view="resultados"><i data-i="chart"></i> Progreso</a>
+    <a href="#" data-soon><i data-i="gear"></i> Configuración</a>
+    <a href="#" data-view="ayuda"><i data-i="help"></i> Ayuda</a>
+  </nav>
+  <div class="overlay"></div>
+
+  <main class="main">
+
+    <!-- RESOLVER ACTIVIDAD (captura 2) -->
+    <section class="view" id="v-actividad" data-title="Panel del Estudiante">
+      <div class="banner"><i data-i="code"></i> Resolver actividad</div>
+      <div class="toolbar"><label for="selEj" style="margin:0">Ejercicio:</label><select id="selEj"></select></div>
+      <div id="actEmpty" class="empty hidden"><i data-i="book"></i>Todavía no hay ejercicios publicados. Cuando tu profesor registre uno aparecerá aquí.</div>
+      <div class="card" id="actBody">
+        <div class="lesson-title" id="aTitulo"></div>
+        <div class="estado-bar" id="aEstado" role="status"></div>
+        <div class="card-body lesson">
+          <h3><i data-i="file"></i> Enunciado</h3>
+          <div id="aEnun"></div>
+          <h3><i data-i="check"></i> Casos de prueba públicos</h3>
+          <div id="aTests"></div>
+          <div class="lang-row"><i data-i="laptop"></i> Lenguaje permitido: <span class="tag teal" id="aLang"></span> <span style="margin-left:auto;font-weight:400;color:var(--muted)" id="aTime"></span></div>
+          <div class="code-box">
+            <div class="code-head"><i data-i="code"></i> Tu código <span class="push"><button type="button" title="Copiar" id="copyA"><i data-i="copy"></i></button><button type="button" title="Pantalla completa" id="fsA"><i data-i="expand"></i></button></span></div>
+            <div id="edA" data-label="Tu código"></div>
+          </div>
+          <div class="row" style="margin-top:16px;align-items:stretch">
+            <div class="drop" id="dropA" style="flex-direction:row;justify-content:center;text-align:left"><i data-i="upload"></i><span><b>Cargar archivo</b><br><small style="color:var(--muted)">(Opcional: .py, .js, .java, .cpp o .txt · máx. 200 KB)</small></span></div>
+            <input type="file" id="fileA" accept=".py,.js,.java,.cpp,.txt" hidden>
+            <button class="btn btn-primary btn-lg" id="sendA"><i data-i="send"></i> Enviar solución</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AYUDA -->
+    <section class="view help" id="v-ayuda" data-title="Ayuda">
+      <h1 class="page-title">Ayuda</h1><p class="page-sub">Respuestas rápidas para usar LMS Tec.</p>
+      <details open><summary>¿Cómo resuelvo un ejercicio?</summary><div>
+        <ol><li>En <b>Inicio</b>, elige el ejercicio en el selector.</li><li>Lee el enunciado y los casos de prueba públicos.</li><li>Escribe tu código en el editor o carga un archivo.</li><li>Pulsa <b>Enviar solución</b> y revisa tu resultado en <b>Progreso</b>.</li></ol></div></details>
+      <details><summary>¿Qué archivos puedo cargar?</summary><div>Se aceptan <b>.py, .js, .java, .cpp y .txt</b> de hasta 200 KB. El lenguaje del archivo debe coincidir con el que pide el ejercicio; si no coincide, te avisamos al cargarlo.</div></details>
+      <details><summary>¿Qué son las pruebas ocultas?</summary><div>Son casos adicionales que no se muestran. Se evalúan cuando envías tu solución, así que tu código debe funcionar para cualquier entrada válida y no solo para los ejemplos públicos.</div></details>
+      <details><summary>¿Para qué sirve Evaluaciones?</summary><div>Te deja ejecutar tu código asociado a un ejercicio y ver el tipo de error y la línea donde ocurre, antes de enviar tu solución.</div></details>
+      <details><summary>¿Qué significan Pendiente, Resuelto, intentos y fecha límite?</summary><div>Cada ejercicio muestra su estado: <b>Pendiente</b> si aún no lo apruebas, <b>Resuelto</b> si ya lo aprobaste, <b>Vencido</b> si pasó la fecha límite y <b>Sin intentos</b> si agotaste los intentos permitidos. En esos dos últimos casos ya no se puede enviar.</div></details>
+      <details><summary>¿Por qué no veo todos los cursos?</summary><div>Solo ves los ejercicios de los cursos en los que tu profesor te matriculó. Si falta alguno, pídele que te agregue.</div></details>
+      <details><summary>¿Se guarda lo que escribo?</summary><div>Mientras escribes, el borrador se guarda en este navegador para cada ejercicio y se borra cuando envías la solución.</div></details>
+      <details><summary>¿Dónde veo mis calificaciones?</summary><div>En <b>Progreso</b> aparece tu último resultado y el historial de todas tus entregas.</div></details>
+      <details><summary>¿Cómo cierro sesión?</summary><div>Abre el menú junto a tu nombre (la flecha, arriba a la derecha) y elige <b>Cerrar sesión</b>. Te pediremos confirmación.</div></details>
+      <details><summary>Algo no funciona</summary><div>Si ves un mensaje de conexión, revisa tu red y vuelve a intentarlo con el botón <b>Reintentar</b>. Si el problema continúa, avisa a tu profesor.</div></details>
+    </section>
+
+    <!-- MIS CURSOS -->
+    <section class="view" id="v-cursos" data-title="Mis Cursos">
+      <h1 class="page-title">Mis cursos</h1><p class="page-sub">Ejercicios disponibles por curso.</p>
+      <div id="coursesBox"></div>
+    </section>
+
+    <!-- ENVIAR CÓDIGO (captura 5) -->
+    <section class="view" id="v-enviar" data-title="Panel del Estudiante">
+      <div class="card">
+        <div class="card-head"><i data-i="code"></i> ENTRADAS</div>
+        <div class="card-body">
+          <div class="row-3">
+            <div class="field"><label>ID del estudiante</label><div class="input-ico"><i data-i="user"></i><input type="text" id="e-stu" readonly></div></div>
+            <div class="field"><label for="selEjB">ID del ejercicio</label><select id="selEjB"></select></div>
+            <div class="field"><label>Lenguaje de programación</label><input type="text" id="bLang" readonly></div>
+          </div>
+          <div class="label">Código fuente</div>
+          <div class="row row-code">
+            <div class="code-box"><div id="edB" data-label="Código fuente"></div></div>
+            <div>
+              <div class="drop" id="dropB"><i data-i="upload"></i>o cargar un archivo</div>
+              <input type="file" id="fileB" accept=".py,.js,.java,.cpp,.txt" hidden>
+              <button type="button" class="btn btn-dashed btn-block" style="margin-top:10px" onclick="$('#fileB').click()"><i data-i="folder"></i> Seleccionar archivo</button>
+            </div>
+          </div>
+          <div style="text-align:center;margin-top:16px"><button class="btn btn-primary btn-lg" id="sendB"><i data-i="send"></i> Enviar código</button></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-head"><i data-i="chart"></i> SALIDAS</div>
+        <div class="card-body" id="outB"><div class="empty"><i data-i="file"></i>Envía tu código para ver el reporte de evaluación.</div></div>
+      </div>
+    </section>
+
+    <!-- EJECUCIÓN DE PROGRAMA / ERRORES (captura 6) -->
+    <section class="view" id="v-ejecucion" data-title="Evaluaciones">
+      <h1 class="page-title">Ejecución de Programa</h1>
+      <p class="page-sub">Manejo de errores y excepciones en el entorno LMS Tec</p>
+      <div class="toolbar"><label for="selEjC" style="margin:0">Ejercicio:</label><select id="selEjC"></select><span style="color:var(--muted);font-size:.85rem">La ejecución se asocia a este ejercicio y usa su lenguaje.</span></div>
+      <div class="card">
+        <div class="card-head">Código Fuente
+          <select id="cLang" disabled aria-label="Lenguaje del ejercicio" style="width:auto;margin-left:auto;padding:5px 8px"><option>Python</option><option>JavaScript</option><option>Java</option><option>C++</option></select>
+          <button class="btn btn-primary" id="runC" style="padding:7px 16px"><i data-i="play"></i> Ejecutar</button></div>
+        <div style="background:var(--code-bg)"><div id="edC" data-label="Código fuente a ejecutar"></div></div>
+      </div>
+      <div class="card">
+        <div class="card-head">Reporte Técnico</div>
+        <div class="card-body" id="reportC"><div class="empty"><i data-i="play"></i>Presiona "Ejecutar" para analizar tu código en el entorno aislado.</div></div>
+      </div>
+    </section>
+
+    <!-- RESULTADOS / PROGRESO (captura 3) -->
+    <section class="view" id="v-resultados" data-title="Motor de Evaluación">
+      <h1 class="page-title" style="border-bottom:2px solid var(--teal);padding-bottom:6px">Resultados de la evaluación</h1><br>
+      <div id="resBox"></div>
+      <h2 style="color:var(--navy);margin:8px 0 10px;font-size:1.1rem">Historial de entregas</h2>
+      <div id="histBox"></div>
+    </section>
+  </main>
+</div>
+<script src="js/app.js"></script>
+<script src="js/datos.js"></script>
+<script src="js/datos-extra.js"></script>
+<script src="js/red.js"></script>
+<script src="js/estudiante.js"></script>
+</body>
+</html>
